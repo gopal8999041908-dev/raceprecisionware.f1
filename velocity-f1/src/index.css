@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Rajdhani", sans-serif;
+
+  --color-racing-black: #0D1B2A;
+  --color-surface: #1F2428;
+  --color-neon-aqua: #5FE1C6;
+  --color-alert-coral: #FF6B6B;
+  --color-off-white: #F8FAFC;
+
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-slide-up: slide-up 0.5s ease-out;
+  --animate-slide-right: slide-right 0.3s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-pulse-glow: pulse-glow 2s infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(20px);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-right {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px #5FE1C6, 0 0 10px #5FE1C6;
+    }
+
+    50% {
+      box-shadow: 0 0 20px #5FE1C6, 0 0 30px #5FE1C6;
+    }
+  }
+}
+
+body {
+  background-color: var(--color-racing-black);
+  color: var(--color-off-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Utilities */
+@utility glass-nav {
+  background: rgba(13, 27, 42, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(95, 225, 198, 0.1);
+}
+
+@utility glass-panel {
+  background: rgba(31, 36, 40, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(95, 225, 198, 0.5);
+}
